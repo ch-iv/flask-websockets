@@ -221,6 +221,8 @@ class WebSocket:
                     continue
             try:
                 in_data = self.sock.recv(self.receive_bytes)
+                if len(in_data) == 0:
+                    raise OSError("recv() called on closed socket")
             except OSError as e:
                 logger.error(e)
                 self.state = WebSocketState.DISCONNECTED
